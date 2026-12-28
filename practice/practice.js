@@ -1,3 +1,29 @@
+const menu = document.querySelector('.menu');
+const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
+menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menu.focus();
+  }
+});
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reducedMotion) {
+  const reveal = new IntersectionObserver(entries => {
+    entries.forEach(({target, isIntersecting}) => {
+      if (!isIntersecting) return;
+      target.classList.add('enter');
+      reveal.unobserve(target);
+    });
+  });
+  document.querySelectorAll('section h2, .grid, .steps, .split img, .package, footer .wrap')
+    .forEach(element => reveal.observe(element));
+}
+
 const film = document.querySelector('.hero video');
 const toggle = document.querySelector('.playback');
 function playbackState() {
@@ -8,7 +34,11 @@ function playbackState() {
 film.addEventListener('playing', playbackState);
 film.addEventListener('pause', playbackState);
 film.muted = true;
-film.play().catch(playbackState);
+if (reducedMotion) {
+  film.autoplay = false;
+  film.pause();
+  playbackState();
+} else film.play().catch(playbackState);
 toggle.onclick = () => film.paused ? film.play().catch(playbackState) : film.pause();
 
 const rail = document.querySelector('.staff');
@@ -23,8 +53,8 @@ function updateRail() {
   prev.disabled = rail.scrollLeft < 1;
   next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
 }
-prev.onclick = () => rail.scrollBy({left:-step(),behavior:'smooth'});
-next.onclick = () => rail.scrollBy({left:step(),behavior:'smooth'});
+prev.onclick = () => rail.scrollBy({left:-step(),behavior:reducedMotion ? 'instant' : 'smooth'});
+next.onclick = () => rail.scrollBy({left:step(),behavior:reducedMotion ? 'instant' : 'smooth'});
 rail.addEventListener('scroll', updateRail);
 new ResizeObserver(updateRail).observe(rail);
 updateRail();
