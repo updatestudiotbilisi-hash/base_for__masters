@@ -20,8 +20,19 @@ if (!reducedMotion) {
       reveal.unobserve(target);
     });
   });
-  document.querySelectorAll('section h2, .grid, .steps, .split img, .package, footer .wrap')
+  document.querySelectorAll('section h2, .grid, .rhythm, .split img, .package, footer .wrap')
     .forEach(element => reveal.observe(element));
+}
+
+const preview = document.querySelector('.prep video');
+if (!reducedMotion) {
+  const startPreview = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      startPreview.disconnect();
+      if (preview.currentTime === 0) preview.play().catch(() => {});
+    }
+  });
+  startPreview.observe(preview);
 }
 
 const film = document.querySelector('.hero video');
