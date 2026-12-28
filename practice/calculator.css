@@ -1,0 +1,33 @@
+#calculator {scroll-margin-top:60px}
+.roi-grid {display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
+.roi-grid>div {min-width:0}
+.estimate-line,.estimate-row,#extras label {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.roi-grid button,.roi-grid select,.roi-grid input {font:inherit;accent-color:var(--blue);cursor:pointer}
+.roi-grid button,.roi-grid select,.roi-grid input[type=number] {background:white;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px;font-size:16px;font-weight:700}
+#duration,#loads {display:flex;gap:6px;margin-top:12px}
+.roi-grid button {flex:1;padding:10px 2px;font-size:14px}
+.roi-grid button:hover {border-color:var(--blue)}
+.roi-grid button[aria-pressed=true] {background:var(--blue);color:white}
+#calculator small {display:block;font-size:14px;line-height:1.5;margin-top:12px;color:#44576b}
+#calculator #tuition {font-size:18px;font-weight:800;color:var(--blue)}
+.estimate-row {flex-wrap:wrap;margin-top:18px;font-weight:700}
+.roi-grid input[type=number] {width:98px;text-align:right;cursor:text}
+.roi-grid input:invalid {border-color:#b43320}
+.roi-grid input[type=range] {width:100%;margin:0}
+.estimate-check {display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;margin-top:20px}
+.estimate-check input {width:20px;height:20px;margin:0;flex:none}
+#extras label {margin-top:8px}
+.estimate-result {background:#d5eaff;border-radius:26px;padding:34px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#payback {font:500 36px/1.2 var(--display);color:#175ba9;margin:10px 0}
+.estimate-result dl {display:grid;grid-template-columns:1fr auto;margin:24px 0}
+.estimate-result dt,.estimate-result dd {margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.estimate-result dd {text-align:right;font-weight:800;padding-left:10px}
+.estimate-result svg {display:block;width:100%;height:auto!important;margin:14px 0;overflow:visible}
+.estimate-result .btn {margin-top:26px;width:100%;text-align:center}
+@media(max-width:900px){
+ .roi-grid {grid-template-columns:1fr;gap:24px}
+ .estimate-result {padding:22px;font-size:15px}
+ #payback {font-size:26px}
+ .roi-grid button {font-size:13px}
+ .estimate-result dl {grid-template-columns:1fr minmax(0,42%)}
+}

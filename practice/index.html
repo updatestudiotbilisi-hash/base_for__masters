@@ -6,6 +6,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css?v=tbilisi4">
+<link rel="stylesheet" href="calculator.css">
+<script defer src="calculator.js"></script>
 <body>
 <header><nav class="wrap">
 <a class="logo" href="../index.html" aria-label="Base for Masters"><svg width="140" height="40" viewBox="0 0 755 212" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:34px;width:auto;">
@@ -345,6 +347,44 @@
 </div>
 <p>Это цены для клиентов из прайсов конкретных заведений. Тарифы могут меняться. В отеле размер оплаты мастера зависит от условий договора.</p>
 </section>
+<section id="calculator" hidden><div class="wrap">
+<h2>Когда окупится обучение?</h2>
+<div class="roi-grid">
+<div>
+<div class="estimate-line"><strong>Срок обучения</strong><select aria-label="Валюта" id="currency"><option>EUR</option><option>USD</option></select></div>
+<div id="duration" role="group" aria-label="Срок обучения"></div>
+<small id="tuition"></small>
+<div class="estimate-row"><label for="price">Цена сеанса, <span class="unit">€</span></label><input type="number" id="price" min="1" max="10000" value="70" required inputmode="numeric"><input type="range" aria-label="Цена сеанса" min="1" max="300" value="70"></div>
+<div class="estimate-row"><label for="cost">Расходы на сеанс, <span class="unit">€</span></label><input type="number" id="cost" min="0" max="10000" value="30" required inputmode="numeric"><input type="range" aria-label="Расходы на сеанс" min="0" max="300" value="30"></div>
+<div class="estimate-row"><label for="load">Сеансов в неделю</label><input type="number" id="load" min="1" max="100" value="6" required inputmode="numeric"><input type="range" aria-label="Сеансов в неделю" min="1" max="40" value="6"></div>
+<div id="loads"><button type="button">4 сеанса</button><button type="button">10 сеансов</button><button type="button">20 сеансов</button></div>
+<small>Включите в расходы на сеанс долю аренды, налоги, комиссию студии и материалы. Все суммы вводите в выбранной валюте, без автоконвертации.</small>
+<label class="estimate-check"><input type="checkbox" id="ramp">Постепенно набирать клиентов</label>
+<small>Первые три месяца: 25%, 50% и 75% от выбранной нагрузки. С четвёртого месяца: 100%.</small>
+<label class="estimate-check"><input type="checkbox" id="travel">Учесть поездку и другие вложения</label>
+<div id="extras" hidden><small>За весь период, <span class="unit">€</span></small><label>Перелёт<input type="number" required min="0" max="100000" value="350" inputmode="numeric"></label>
+<label>Проживание<input type="number" required min="0" max="100000" value="700" inputmode="numeric"></label>
+<label>Питание и транспорт<input type="number" required min="0" max="100000" value="550" inputmode="numeric"></label>
+<label>Оборудование<input type="number" required min="0" max="100000" value="300" inputmode="numeric"></label>
+<label>Другое<input type="number" required min="0" max="100000" value="0" inputmode="numeric"></label></div>
+</div>
+<div class="estimate-result">
+<div aria-live="polite"><strong>Срок окупаемости</strong><div id="payback"></div><span id="sessions"></span></div>
+<dl>
+<dt>Всего вложений</dt><dd id="total"></dd>
+<dt>Остаётся с сеанса</dt><dd id="margin"></dd>
+<dt>В месяц при полной загрузке</dt><dd id="month"></dd>
+<dt>За год до вычета вложений</dt><dd id="year"></dd>
+</dl>
+<strong>Баланс с учётом вложений</strong>
+<svg viewBox="0 0 360 110" aria-hidden="true"><line x2="360" stroke="#577998" stroke-dasharray="4 4"/><polyline fill="none" stroke="#246bc2" stroke-width="3"/><circle r="5" fill="#246bc2"/></svg>
+<div class="estimate-line"><span>Старт</span><span>12 мес.</span></div>
+<div class="estimate-line"><strong id="start"></strong><strong id="balance"></strong></div>
+<a class="btn" id="discuss">Обсудить обучение в WhatsApp ↗</a>
+</div>
+</div>
+<small>Пример расчёта с первого платного сеанса. В году 52 рабочие недели. Результат зависит от ваших цен, расходов и числа записей. Обучение не гарантирует трудоустройство или доход.</small>
+</div></section>
 <section class="mist"><div class="wrap"><h2>До начала занятий</h2>
 <details><summary>Как мы составим мою программу?</summary><p>Сначала попросим заполнить короткий бриф об опыте, целях и удобных датах. На интервью обсудим ожидания и предложим срок обучения. После первых приёмов у стола Руслан уточнит план.</p></details>
 <details><summary>Можно ли прийти совсем без опыта?</summary><p>Да. Базовые движения вы увидите в записи, а на очной встрече преподаватель покажет их ещё раз и поможет повторить на модели.</p></details>
