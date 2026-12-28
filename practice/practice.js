@@ -51,33 +51,3 @@ if (reducedMotion) {
   playbackState();
 } else film.play().catch(playbackState);
 toggle.onclick = () => film.paused ? film.play().catch(playbackState) : film.pause();
-
-const rail = document.querySelector('.staff');
-const cards = [...rail.querySelectorAll('article')];
-const [prev, next] = document.querySelectorAll('.controls button');
-const count = document.querySelector('.controls output');
-const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-function updateRail() {
-  const start = Math.round(rail.scrollLeft / step());
-  const end = Math.min(cards.length, start + Math.round(rail.clientWidth / step()));
-  count.value = (end === start + 1 ? end : (start + 1) + '–' + end) + ' / ' + cards.length;
-  prev.disabled = rail.scrollLeft < 1;
-  next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
-}
-prev.onclick = () => rail.scrollBy({left:-step(),behavior:reducedMotion ? 'instant' : 'smooth'});
-next.onclick = () => rail.scrollBy({left:step(),behavior:reducedMotion ? 'instant' : 'smooth'});
-rail.addEventListener('scroll', updateRail);
-new ResizeObserver(updateRail).observe(rail);
-updateRail();
-const profile = document.querySelector('dialog');
-cards.forEach(card => {
-  card.querySelector('button').onclick = () => {
-    profile.querySelector('.bio').replaceChildren(card.querySelector('template').content.cloneNode(true));
-    profile.showModal();
-    profile.scrollTop = 0;
-  };
-});
-profile.querySelector('.close').onclick = () => profile.close();
-profile.onclick = event => {
-  if (event.target === profile) profile.close();
-};
