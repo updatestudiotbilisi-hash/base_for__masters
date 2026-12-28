@@ -49,11 +49,13 @@
     const extras = el('extras').hidden ? 0 : [...el('extras').querySelectorAll('input')].reduce((sum,input) => sum + input.valueAsNumber, 0);
     const total = price + extras;
     const margin = el('price').valueAsNumber - el('cost').valueAsNumber;
-    const month = margin * load * 52 / 12;
+    const rent = el('rent').valueAsNumber;
+    const beforeRent = margin * load * 52 / 12;
+    const month = beforeRent - rent;
     const balances = [-total];
     let term;
     for (let i = 1; i <= 12; i++) {
-      const gain = month * (el('ramp').checked ? Math.min(i / 4, 1) : 1);
+      const gain = beforeRent * (el('ramp').checked ? Math.min(i / 4, 1) : 1) - rent;
       const prev = balances[i-1];
       balances.push(prev + gain);
       if (prev < 0 && prev + gain >= 0) term = i - 1 - prev / gain;
@@ -61,7 +63,8 @@
     const end = balances[12];
     if (month > 0 && term === undefined) term = 12 - end / month;
     put('payback', month <= 0 ? 'Не окупится' : term < 0.1 ? '< 0,1 мес.' : '≈ ' + term.toLocaleString('ru-RU',{maximumFractionDigits:1}) + ' мес.');
-    put('sessions', month <= 0 ? 'Расходы не ниже цены сеанса.' : 'Нужно провести сеансов: ' + Math.ceil(total / margin));
+    put('sessions', month <= 0 ? 'Аренда и расходники поглощают всю выручку или превышают её.' :
+      'Нужно провести сеансов: ' + Math.ceil((total + rent * term) / margin - 1e-9));
     put('total', money(total));
     put('margin', money(margin));
     put('month', money(month));
@@ -69,7 +72,8 @@
     put('start', money(-total));
     put('balance', money(end));
     const top = Math.max(0,end);
-    const y = value => 6 + 98 * (top - value) / (top - Math.min(-total,end));
+    const bottom = Math.min(...balances);
+    const y = value => 6 + 98 * (top - value) / (top - bottom);
     const zero = graph.querySelector('line');
     zero.setAttribute('y1', y(0));
     zero.setAttribute('y2', y(0));

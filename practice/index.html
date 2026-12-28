@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css?v=tbilisi4">
 <link rel="stylesheet" href="calculator.css">
-<script defer src="calculator.js"></script>
+<script defer src="calculator.js?v=rent"></script>
 <body>
 <header><nav class="wrap">
 <a class="logo" href="../index.html" aria-label="Base for Masters"><svg width="140" height="40" viewBox="0 0 755 212" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:34px;width:auto;">
@@ -355,10 +355,12 @@
 <div id="duration" role="group" aria-label="Срок обучения"></div>
 <small id="tuition"></small>
 <div class="estimate-row"><label for="price">Цена сеанса, <span class="unit">€</span></label><input type="number" id="price" min="1" max="10000" value="70" required inputmode="numeric"><input type="range" aria-label="Цена сеанса" min="1" max="300" value="70"></div>
-<div class="estimate-row"><label for="cost">Расходы на сеанс, <span class="unit">€</span></label><input type="number" id="cost" min="0" max="10000" value="30" required inputmode="numeric"><input type="range" aria-label="Расходы на сеанс" min="0" max="300" value="30"></div>
+<div class="estimate-row"><label for="rent">Аренда кабинета в месяц, <span class="unit">€</span></label><input type="number" id="rent" min="0" max="100000" value="500" required inputmode="numeric"><input type="range" aria-label="Аренда кабинета в месяц" min="0" max="3000" value="500"></div>
+<div class="estimate-row"><label for="cost">Расходники на сеанс, <span class="unit">€</span></label><input type="number" id="cost" min="0" max="10000" value="5" required inputmode="numeric"><input type="range" aria-label="Расходники на сеанс" min="0" max="100" value="5"></div>
+<small>Масло, одноразовые простыни, салфетки и другие материалы для одного массажа.</small>
 <div class="estimate-row"><label for="load">Сеансов в неделю</label><input type="number" id="load" min="1" max="100" value="6" required inputmode="numeric"><input type="range" aria-label="Сеансов в неделю" min="1" max="40" value="6"></div>
 <div id="loads"><button type="button">4 сеанса</button><button type="button">10 сеансов</button><button type="button">20 сеансов</button></div>
-<small>Включите в расходы на сеанс долю аренды, налоги, комиссию студии и материалы. Все суммы вводите в выбранной валюте, без автоконвертации.</small>
+<small>Если не платите за кабинет, укажите 0. Все суммы вводите в выбранной валюте. Налоги и комиссии студии не учитываются.</small>
 <label class="estimate-check"><input type="checkbox" id="ramp">Постепенно набирать клиентов</label>
 <small>Первые три месяца: 25%, 50% и 75% от выбранной нагрузки. С четвёртого месяца: 100%.</small>
 <label class="estimate-check"><input type="checkbox" id="travel">Учесть поездку и другие вложения</label>
@@ -372,8 +374,8 @@
 <div aria-live="polite"><strong>Срок окупаемости</strong><div id="payback"></div><span id="sessions"></span></div>
 <dl>
 <dt>Всего вложений</dt><dd id="total"></dd>
-<dt>Остаётся с сеанса</dt><dd id="margin"></dd>
-<dt>В месяц при полной загрузке</dt><dd id="month"></dd>
+<dt>С сеанса после расходников</dt><dd id="margin"></dd>
+<dt>В месяц после аренды и расходников при полной загрузке</dt><dd id="month"></dd>
 <dt>За год до вычета вложений</dt><dd id="year"></dd>
 </dl>
 <strong>Баланс с учётом вложений</strong>
